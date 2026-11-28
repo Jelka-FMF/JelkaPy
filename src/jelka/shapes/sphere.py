@@ -1,5 +1,3 @@
-from typing import Tuple, Union
-
 from .path import Path
 from .shape import Shape
 from ..types import Color, Position
@@ -8,7 +6,7 @@ from ..types import Color, Position
 class Sphere(Shape):
     def __init__(
         self,
-        center: Union[Position, Tuple[float, float, float]],
+        center: Position | tuple[float, float, float],
         radius: float,
         color: Color = Color(255, 192, 203),
     ):

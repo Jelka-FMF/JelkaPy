@@ -1,10 +1,10 @@
-from simulation import Simulation
-
-from subprocess import Popen, PIPE
 import sys
 import time
+from subprocess import PIPE, Popen
+
 from jelka_validator.datareader import DataReader
 
+from simulation import Simulation
 
 if __name__ == "__main__":
     # Popen(["-m", "writer.py"], executable=sys.executable, stdout=PIPE)
@@ -29,6 +29,6 @@ if __name__ == "__main__":
             c = next(dr)
             # assert all(c[i] == c[0] for i in range(len(c)))
             dr.user_print()
-            sim.set_colors(dict(zip(range(len(c)), c)))
+            sim.set_colors(dict(zip(range(len(c)), c, strict=False)))
             sim.frame()
         sim.quit()

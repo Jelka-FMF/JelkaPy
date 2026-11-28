@@ -8,7 +8,7 @@ from jelka.types import Color
 def init(jelka: Jelka):
     jelka.clear = True
 
-    for i in range(0, 10):
+    for _ in range(0, 10):
         sphere = Sphere(
             (0.5 + r.uniform(-0.2, 0.2), 0.5 + r.uniform(-0.2, 0.2), 1 + r.uniform(0.0, 1.0)),
             0.1,

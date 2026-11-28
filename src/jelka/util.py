@@ -1,19 +1,19 @@
-from typing import Iterable, Tuple, Union
+from collections.abc import Iterable
 
 from .types import AABB, Position
 
 
-def length(position: Union[Position, Tuple[float, float, float]]) -> float:
+def length(position: Position | tuple[float, float, float]) -> float:
     """Calculates an absolute value of a point."""
     return Position(*position).magnitude()
 
 
-def distance(p1: Union[Position, Tuple[float, float, float]], p2: Union[Position, Tuple[float, float, float]]) -> float:
+def distance(p1: Position | tuple[float, float, float], p2: Position | tuple[float, float, float]) -> float:
     """Calculates a distance between two points."""
     return (Position(*p1) - Position(*p2)).magnitude()
 
 
-def bounds(positions: Iterable[Union[Position, Tuple[float, float, float]]]) -> AABB:
+def bounds(positions: Iterable[Position | tuple[float, float, float]]) -> AABB:
     """Calculates a bounding box of positions."""
     min_x = min(pos[0] for pos in positions)
     min_y = min(pos[1] for pos in positions)

@@ -1,7 +1,4 @@
-from typing import Tuple
-
-
-class Position(Tuple[float, float, float]):
+class Position(tuple[float, float, float]):
     """Represents a position in 3D space."""
 
     def __new__(cls, x: float, y: float, z: float):

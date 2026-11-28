@@ -1,5 +1,4 @@
 import math
-from typing import List, Tuple, Union
 
 from ..types import Position
 
@@ -8,11 +7,11 @@ class Path:
     """A path is a sequence of positions that the shape should move through."""
 
     def __init__(self):
-        self.positions: List[Position] = []
-        self.durations: List[float] = []
+        self.positions: list[Position] = []
+        self.durations: list[float] = []
         self.loop = True
 
-    def add_position(self, position: Union[Position, Tuple[float, float, float]], time: float):
+    def add_position(self, position: Position | tuple[float, float, float], time: float):
         """Adds a position to the path."""
 
         self.positions.append(Position(*position))

@@ -4,8 +4,8 @@ from .shape import Shape
 from .sphere import Sphere
 
 __all__ = [
-    "Shape",
     "Path",
-    "Sphere",
     "Plane",
+    "Shape",
+    "Sphere",
 ]

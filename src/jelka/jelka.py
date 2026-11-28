@@ -1,14 +1,12 @@
 import os
 import sys
 import time
-from typing import Callable, Dict, List, Union
+from collections.abc import Callable
 
 import jelka_validator.datawriter as dw
 
 from .shapes import Shape
-from .types import AABB
-from .types import Color
-from .types import Position
+from .types import AABB, Color, Position
 from .util import bounds
 
 
@@ -19,8 +17,8 @@ class Jelka:
         self,
         frame_rate: int = 60,
         initial_color: Color = Color(0, 0, 0),
-        number_of_lights: Union[int, None] = None,
-        custom_positions: Union[str, None] = None,
+        number_of_lights: int | None = None,
+        custom_positions: str | None = None,
         frame_time_warning: bool = True,
     ):
         self.frame_rate: int = frame_rate
@@ -35,10 +33,10 @@ class Jelka:
         self.elapsed_time: float = 0.0
         """Time since the pattern was started."""
 
-        self.positions_raw: Dict[int, Position] = dict()
+        self.positions_raw: dict[int, Position] = dict()
         """Raw positions of the lights."""
 
-        self.positions_normalized: Dict[int, Position] = dict()
+        self.positions_normalized: dict[int, Position] = dict()
         """Normalized positions of the lights."""
 
         self.bounds_raw: AABB = AABB(0, 0, 0, 0, 0, 0)
@@ -86,10 +84,10 @@ class Jelka:
         self.number_of_lights: int = number_of_lights
         """Number of lights the pattern supports."""
 
-        self.lights: List[Color] = [initial_color for _ in range(number_of_lights)]
+        self.lights: list[Color] = [initial_color for _ in range(number_of_lights)]
         """List of colors of the lights."""
 
-        self.objects: List[Shape] = []
+        self.objects: list[Shape] = []
         """List of objects in the scene."""
 
         self.dw = dw.DataWriter(number_of_lights)
@@ -101,7 +99,7 @@ class Jelka:
         self.frame_time_warning = frame_time_warning
         """Whether to show warning if frame time exceeds the limit."""
 
-    def load_positions(self, filenames: List[str]):
+    def load_positions(self, filenames: list[str]):
         """Loads positions from the first available file."""
 
         for filename in filenames:
@@ -133,8 +131,8 @@ class Jelka:
         self,
         l: int = 0,
         r: int = 1,
-        mn: Union[int, float, None] = None,
-        mx: Union[int, float, None] = None,
+        mn: int | float | None = None,
+        mx: int | float | None = None,
     ):
         """Normalizes the positions to the range [l, r]."""
 
@@ -169,7 +167,7 @@ class Jelka:
         """Sets the color of the specified light."""
         self.lights[i] = color
 
-    def run(self, callback: Union[Callable[["Jelka"], None], None] = None, init: Union[Callable[["Jelka"], None], None] = None):
+    def run(self, callback: Callable[["Jelka"], None] | None = None, init: Callable[["Jelka"], None] | None = None):
         """Runs the main loop of the tree."""
 
         # Call the init function

@@ -1,8 +1,8 @@
 import random
-from typing import List, Tuple, Union
+from typing import Union
 
 
-class Color(Tuple[float, float, float]):
+class Color(tuple[float, float, float]):
     """Represents an RGB color."""
 
     def __new__(cls, red: float, green: float, blue: float):
@@ -32,7 +32,7 @@ class Color(Tuple[float, float, float]):
         elif isinstance(other, (int, float)):
             return Color(self.red * other, self.green * other, self.blue * other)
 
-        raise TypeError("Unsupported operand type(s) for *: 'Color' and '{}'".format(type(other).__name__))
+        raise TypeError(f"Unsupported operand type(s) for *: 'Color' and '{type(other).__name__}'")
 
     def __truediv__(self, other: Union["Color", int, float]) -> "Color":  # pyright: ignore[reportIncompatibleMethodOverride]
         if isinstance(other, Color):
@@ -40,7 +40,7 @@ class Color(Tuple[float, float, float]):
         elif isinstance(other, (int, float)):
             return Color(self.red / other, self.green / other, self.blue / other)
 
-        raise TypeError("Unsupported operand type(s) for /: 'Color' and '{}'".format(type(other).__name__))
+        raise TypeError(f"Unsupported operand type(s) for /: 'Color' and '{type(other).__name__}'")
 
     def __eq__(self, other) -> bool:
         if not isinstance(other, Color):
@@ -54,15 +54,15 @@ class Color(Tuple[float, float, float]):
     def __repr__(self) -> str:
         return f"Color({self.red}, {self.green}, {self.blue})"
 
-    def to_tuple(self) -> Tuple[float, float, float]:
+    def to_tuple(self) -> tuple[float, float, float]:
         """Returns the color as a tuple of floats."""
         return self.red, self.green, self.blue
 
-    def to_list(self) -> List[float]:
+    def to_list(self) -> list[float]:
         """Returns the color as a list of floats."""
         return [self.red, self.green, self.blue]
 
-    def to_write(self) -> Tuple[int, int, int]:
+    def to_write(self) -> tuple[int, int, int]:
         """Returns the color in a format for the data writer."""
 
         def round_clamp(value):

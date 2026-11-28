@@ -1,11 +1,10 @@
 import math
-from typing import List
 
 from jelka import Jelka
 from jelka.shapes import Sphere
 from jelka.types import Color, Position
 
-normalized: List[Position]
+normalized: list[Position]
 color: Color
 
 
