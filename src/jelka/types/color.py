@@ -69,10 +69,11 @@ class Color:
     def to_write(self) -> tuple[int, int, int]:
         """Returns the color in a format for the data writer."""
 
-        def round_clamp(value: float) -> int:
-            return max(0, min(255, round(value)))
-
-        return round_clamp(self.red), round_clamp(self.green), round_clamp(self.blue)
+        return (
+            max(0, min(255, round(self.red))),
+            max(0, min(255, round(self.green))),
+            max(0, min(255, round(self.blue))),
+        )
 
     def vivid(self):
         """Returns a vivid version of the color."""

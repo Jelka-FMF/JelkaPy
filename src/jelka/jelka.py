@@ -110,7 +110,7 @@ class Jelka:
                 print(f"[LIBRARY] Loading positions from '{filename}'.", file=sys.stderr, flush=True)
 
                 # Read the positions from the file
-                for line in file.readlines():
+                for line in file:
                     line = line.strip()
                     if line == "":
                         continue
@@ -170,6 +170,8 @@ class Jelka:
     def run(self, callback: Callable[["Jelka"], None] | None = None, init: Callable[["Jelka"], None] | None = None):
         """Runs the main loop of the tree."""
 
+        black = Color(0, 0, 0)
+
         # Call the init function
         if init is not None:
             print("[LIBRARY] Running the init function.", file=sys.stderr, flush=True)
@@ -186,7 +188,7 @@ class Jelka:
             # Clear the lights if needed
             if self.clear:
                 for light in range(self.number_of_lights):
-                    self.set_light(light, Color(0, 0, 0))
+                    self.set_light(light, black)
 
             # Update the positions of the objects
             for obj in self.objects:
@@ -194,7 +196,7 @@ class Jelka:
 
                 for light, position in self.positions_normalized.items():
                     if obj.is_inside(position):
-                        self.set_light(light, Color(obj.color.red, obj.color.green, obj.color.blue))
+                        self.set_light(light, obj.color)
 
             # Call the callback function
             if callback is not None:
