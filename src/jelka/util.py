@@ -13,13 +13,13 @@ def distance(p1: Position | tuple[float, float, float], p2: Position | tuple[flo
     return (Position(*p1) - Position(*p2)).magnitude()
 
 
-def bounds(positions: Iterable[Position | tuple[float, float, float]]) -> AABB:
+def bounds(positions: Iterable[Position]) -> AABB:
     """Calculates a bounding box of positions."""
-    min_x = min(pos[0] for pos in positions)
-    min_y = min(pos[1] for pos in positions)
-    min_z = min(pos[2] for pos in positions)
-    max_x = max(pos[0] for pos in positions)
-    max_y = max(pos[1] for pos in positions)
-    max_z = max(pos[2] for pos in positions)
-
+    positions = tuple(positions)
+    min_x = min(pos.x for pos in positions)
+    min_y = min(pos.y for pos in positions)
+    min_z = min(pos.z for pos in positions)
+    max_x = max(pos.x for pos in positions)
+    max_y = max(pos.y for pos in positions)
+    max_z = max(pos.z for pos in positions)
     return AABB(min_x, min_y, min_z, max_x, max_y, max_z)

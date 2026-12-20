@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from .position import Position
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class AABB:
     """Represents an Axis-Aligned Bounding Box in 3D space."""
 

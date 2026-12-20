@@ -1,43 +1,50 @@
-class Position(tuple[float, float, float]):
+from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import overload
+
+
+@dataclass(frozen=True, slots=True)
+class Position:
     """Represents a position in 3D space."""
 
-    def __new__(cls, x: float, y: float, z: float):
-        return super().__new__(cls, (x, y, z))
+    x: float
+    y: float
+    z: float
 
-    @property
-    def x(self) -> float:
-        return self[0]
+    def __len__(self) -> int:
+        return 3
 
-    @property
-    def y(self) -> float:
-        return self[1]
+    def __iter__(self) -> Iterator[float]:
+        return iter((self.x, self.y, self.z))
 
-    @property
-    def z(self) -> float:
-        return self[2]
+    @overload
+    def __getitem__(self, index: int) -> float: ...
 
-    def __add__(self, other: "Position") -> "Position":  # pyright: ignore[reportIncompatibleMethodOverride]
+    @overload
+    def __getitem__(self, index: slice) -> tuple[float, ...]: ...
+
+    def __getitem__(self, index: int | slice) -> float | tuple[float, ...]:
+        return (self.x, self.y, self.z)[index]
+
+    def __add__(self, other: "Position") -> "Position":
         return Position(self.x + other.x, self.y + other.y, self.z + other.z)
 
-    def __sub__(self, other: "Position") -> "Position":  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __sub__(self, other: "Position") -> "Position":
         return Position(self.x - other.x, self.y - other.y, self.z - other.z)
 
-    def __mul__(self, scalar: float) -> "Position":  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __mul__(self, scalar: float) -> "Position":
         return Position(self.x * scalar, self.y * scalar, self.z * scalar)
 
-    def __truediv__(self, scalar: float) -> "Position":  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __rmul__(self, scalar: float) -> "Position":
+        return self * scalar
+
+    def __truediv__(self, scalar: float) -> "Position":
         return Position(self.x / scalar, self.y / scalar, self.z / scalar)
 
-    def __eq__(self, other) -> bool:
-        if not isinstance(other, Position):
-            return False
-
-        return self.x == other.x and self.y == other.y and self.z == other.z
-
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Position({self.x}, {self.y}, {self.z})"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Position({self.x}, {self.y}, {self.z})"
 
     def dot(self, other: "Position") -> float:

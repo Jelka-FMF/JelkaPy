@@ -1,32 +1,39 @@
 import random
-from typing import Union
+from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import overload
 
 
-class Color(tuple[float, float, float]):
+@dataclass(frozen=True, slots=True)
+class Color:
     """Represents an RGB color."""
 
-    def __new__(cls, red: float, green: float, blue: float):
-        return super().__new__(cls, (red, green, blue))
+    red: float
+    green: float
+    blue: float
 
-    @property
-    def red(self) -> float:
-        return self[0]
+    def __len__(self) -> int:
+        return 3
 
-    @property
-    def green(self) -> float:
-        return self[1]
+    def __iter__(self) -> Iterator[float]:
+        return iter((self.red, self.green, self.blue))
 
-    @property
-    def blue(self) -> float:
-        return self[2]
+    @overload
+    def __getitem__(self, index: int) -> float: ...
 
-    def __add__(self, other: "Color") -> "Color":  # pyright: ignore[reportIncompatibleMethodOverride]
+    @overload
+    def __getitem__(self, index: slice) -> tuple[float, ...]: ...
+
+    def __getitem__(self, index: int | slice) -> float | tuple[float, ...]:
+        return (self.red, self.green, self.blue)[index]
+
+    def __add__(self, other: "Color") -> "Color":
         return Color(self.red + other.red, self.green + other.green, self.blue + other.blue)
 
-    def __sub__(self, other: "Color") -> "Color":  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __sub__(self, other: "Color") -> "Color":
         return Color(self.red - other.red, self.green - other.green, self.blue - other.blue)
 
-    def __mul__(self, other: Union["Color", int, float]) -> "Color":  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __mul__(self, other: "Color | int | float") -> "Color":
         if isinstance(other, Color):
             return Color(self.red * other.red, self.green * other.green, self.blue * other.blue)
         elif isinstance(other, (int, float)):
@@ -34,19 +41,16 @@ class Color(tuple[float, float, float]):
 
         raise TypeError(f"Unsupported operand type(s) for *: 'Color' and '{type(other).__name__}'")
 
-    def __truediv__(self, other: Union["Color", int, float]) -> "Color":  # pyright: ignore[reportIncompatibleMethodOverride]
+    def __rmul__(self, other: "Color | int | float") -> "Color":
+        return self * other
+
+    def __truediv__(self, other: "Color | int | float") -> "Color":
         if isinstance(other, Color):
             return Color(self.red / other.red, self.green / other.green, self.blue / other.blue)
         elif isinstance(other, (int, float)):
             return Color(self.red / other, self.green / other, self.blue / other)
 
         raise TypeError(f"Unsupported operand type(s) for /: 'Color' and '{type(other).__name__}'")
-
-    def __eq__(self, other) -> bool:
-        if not isinstance(other, Color):
-            return False
-
-        return self.red == other.red and self.green == other.green and self.blue == other.blue
 
     def __str__(self) -> str:
         return f"Color({self.red}, {self.green}, {self.blue})"
@@ -65,7 +69,7 @@ class Color(tuple[float, float, float]):
     def to_write(self) -> tuple[int, int, int]:
         """Returns the color in a format for the data writer."""
 
-        def round_clamp(value):
+        def round_clamp(value: float) -> int:
             return max(0, min(255, round(value)))
 
         return round_clamp(self.red), round_clamp(self.green), round_clamp(self.blue)

@@ -33,10 +33,12 @@ class Path:
                 t = time / self.durations[i]
                 if i == len(self.positions) - 1:
                     return self.positions[i]
+                start = self.positions[i]
+                end = self.positions[i + 1]
                 return Position(
-                    self.positions[i][0] + t * (self.positions[i + 1][0] - self.positions[i][0]),
-                    self.positions[i][1] + t * (self.positions[i + 1][1] - self.positions[i][1]),
-                    self.positions[i][2] + t * (self.positions[i + 1][2] - self.positions[i][2]),
+                    start.x + t * (end.x - start.x),
+                    start.y + t * (end.y - start.y),
+                    start.z + t * (end.z - start.z),
                 )
             time -= self.durations[i]
 
