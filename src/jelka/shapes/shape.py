@@ -10,11 +10,17 @@ class Shape(ABC):
     """Color of the shape."""
 
     @abstractmethod
-    def is_inside(self, position: Position) -> bool:
-        """Returns whether the given position is inside the shape."""
+    def contains(self, position: Position) -> bool:
+        """Returns whether the shape contains the given (normalized) position."""
         raise NotImplementedError
 
-    @abstractmethod
-    def update_position(self, time: float):
-        """Updates the position of the shape."""
-        raise NotImplementedError
+    def sample(self, position: Position) -> Color | None:
+        """Returns the color of the shape at the given (normalized) position."""
+        if self.contains(position):
+            return self.color
+        return None
+
+    def update(self, time: float) -> None:
+        "Updates the state of the shape based on the given time."
+        # Subclasses of shapes can implement their own update logic if needed
+        return None

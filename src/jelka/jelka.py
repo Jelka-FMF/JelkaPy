@@ -192,11 +192,11 @@ class Jelka:
 
             # Update the positions of the objects
             for obj in self.objects:
-                obj.update_position(self.elapsed_time)
+                obj.update(self.elapsed_time)
 
                 for light, position in self.positions_normalized.items():
-                    if obj.is_inside(position):
-                        self.set_light(light, obj.color)
+                    if (color := obj.sample(position)) is not None:
+                        self.set_light(light, color)
 
             # Call the callback function
             if callback is not None:

@@ -8,16 +8,16 @@ class Sphere(Shape):
         self,
         center: Position | tuple[float, float, float],
         radius: float,
-        color: Color = Color(255, 192, 203),
+        color: Color = Color(255, 255, 255),
     ):
         self.center: Position = Position(*center)
         self.radius: float = radius
         self.color: Color = color
 
         self.path = Path()
-        self.path.add_position(self.center, 0.01)
+        self.path.add_position(self.center, 0.001)
 
-    def is_inside(self, position: Position) -> bool:
+    def contains(self, position: Position) -> bool:
         if self.radius < 0:
             return False
         dx = self.center.x - position.x
@@ -25,5 +25,5 @@ class Sphere(Shape):
         dz = self.center.z - position.z
         return dx * dx + dy * dy + dz * dz <= self.radius * self.radius
 
-    def update_position(self, time: float):
+    def update(self, time: float):
         self.center = self.path.current_position(time)
