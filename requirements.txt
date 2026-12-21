@@ -9,5 +9,6 @@ pytest
 
 # Test Dependencies
 numpy
+scipy
 pygame-ce
 jelka-validator
